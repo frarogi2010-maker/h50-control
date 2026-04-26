@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<meta name="theme-color" content="#0a0a0f">
+<meta name="mobile-web-app-capable" content="true">
+<meta name="apple-mobile-web-app-capable" content="true">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>H50 Control</title>
+<link rel="manifest" id="manifest-placeholder">
+<link rel="apple-touch-icon" href="data:image/png;base64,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">
+<script>
+// Inject manifest dynamically (works with file:// protocol)
+const manifestData = {
+  "name": "H50 Control",
+  "short_name": "H50",
+  "description": "Controlador Arylic H50",
+  "start_url": "./arylic-controller.html",
+  "display": "standalone",
+  "background_color": "#0a0a0f",
+  "theme_color": "#7c6aff",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/png;base64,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",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+};
+const blob = new Blob([JSON.stringify(manifestData)], {type:'application/manifest+json'});
+document.getElementById('manifest-placeholder').href = URL.createObjectURL(blob);
+
+// Service Worker registration
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', () => {
+    // Inline SW as blob
+    const swCode = `
+      const CACHE = 'h50-v1';
+      self.addEventListener('install', e => { self.skipWaiting(); });
+      self.addEventListener('fetch', e => { e.respondWith(fetch(e.request).catch(() => new Response('offline'))); });
+    `;
+    const swBlob = new Blob([swCode], {type:'text/javascript'});
+    navigator.serviceWorker.register(URL.createObjectURL(swBlob)).catch(()=>{});
+  });
+}
+
+// Install prompt
+let deferredPrompt;
+window.addEventListener('beforeinstallprompt', (e) => {
+  e.preventDefault();
+  deferredPrompt = e;
+  document.getElementById('installBanner').style.display = 'flex';
+});
+</script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #13131a;
+    --surface2: #1c1c26;
+    --border: rgba(255,255,255,0.07);
+    --accent: #7c6aff;
+    --accent2: #ff6a8a;
+    --accent3: #6affda;
+    --text: #f0f0f8;
+    --muted: #6b6b80;
+    --success: #6affda;
+    --error: #ff6a8a;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100dvh;
+    overflow-x: hidden;
+  }
+
+  /* Animated background */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 40% at 20% 20%, rgba(124,106,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse 40% 60% at 80% 80%, rgba(106,255,218,0.06) 0%, transparent 60%);
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .app {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 0 0 80px;
+  }
+
+  /* HEADER */
+  .header {
+    padding: 20px 20px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .logo {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 22px;
+    letter-spacing: -0.5px;
+  }
+
+  .logo span { color: var(--accent); }
+
+  .status-pill {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 5px 12px;
+    font-size: 11px;
+    color: var(--muted);
+    transition: all 0.3s;
+  }
+
+  .status-pill.connected { color: var(--success); border-color: rgba(106,255,218,0.2); }
+  .status-pill.error { color: var(--error); border-color: rgba(255,106,138,0.2); }
+
+  .status-dot {
+    width: 6px; height: 6px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: all 0.3s;
+  }
+  .status-pill.connected .status-dot { background: var(--success); box-shadow: 0 0 6px var(--success); animation: pulse 2s infinite; }
+  .status-pill.error .status-dot { background: var(--error); }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  /* IP SETUP */
+  .ip-section {
+    margin: 16px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 14px 16px;
+    display: flex;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .ip-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    white-space: nowrap;
+  }
+
+  .ip-input {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 8px 12px;
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    font-size: 14px;
+    outline: none;
+    transition: border-color 0.2s;
+  }
+
+  .ip-input:focus { border-color: var(--accent); }
+
+  .btn-connect {
+    background: var(--accent);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    padding: 8px 14px;
+    font-family: 'DM Mono', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .btn-connect:active { transform: scale(0.95); opacity: 0.8; }
+
+  /* NOW PLAYING */
+  .now-playing {
+    margin: 8px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .now-playing::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent);
+    opacity: 0.5;
+  }
+
+  .np-label {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    margin-bottom: 10px;
+  }
+
+  .np-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 4px;
+  }
+
+  .np-artist {
+    font-size: 13px;
+    color: var(--muted);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    margin-bottom: 16px;
+  }
+
+  .np-source {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    background: rgba(124,106,255,0.12);
+    border: 1px solid rgba(124,106,255,0.2);
+    border-radius: 100px;
+    padding: 3px 10px;
+    font-size: 11px;
+    color: var(--accent);
+  }
+
+  /* VOLUME */
+  .volume-section {
+    margin: 8px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 16px;
+  }
+
+  .section-title {
+    font-size: 10px;
+    color: var(--muted);
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+  }
+
+  .vol-value {
+    font-family: 'Syne', sans-serif;
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--accent);
+  }
+
+  .vol-track {
+    width: 100%;
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 100px;
+    position: relative;
+    cursor: pointer;
+    margin-bottom: 16px;
+  }
+
+  .vol-fill {
+    height: 100%;
+    border-radius: 100px;
+    background: linear-gradient(90deg, var(--accent), var(--accent3));
+    transition: width 0.1s;
+    position: relative;
+  }
+
+  .vol-fill::after {
+    content: '';
+    position: absolute;
+    right: -6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 8px var(--accent);
+  }
+
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    appearance: none;
+    height: 6px;
+    border-radius: 100px;
+    background: var(--surface2);
+    outline: none;
+    cursor: pointer;
+    margin-bottom: 16px;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 22px;
+    height: 22px;
+    border-radius: 50%;
+    background: white;
+    box-shadow: 0 0 10px var(--accent);
+    cursor: pointer;
+    transition: transform 0.1s;
+  }
+
+  input[type=range]:active::-webkit-slider-thumb { transform: scale(1.2); }
+
+  .vol-buttons {
+    display: flex;
+    gap: 10px;
+  }
+
+  .vol-btn {
+    flex: 1;
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px;
+    color: var(--text);
+    font-size: 20px;
+    cursor: pointer;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .vol-btn:active { transform: scale(0.93); background: var(--accent); }
+
+  /* CONTROLS */
+  .controls-section {
+    margin: 8px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .transport {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+  }
+
+  .ctrl-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    width: 54px;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    font-size: 20px;
+    transition: all 0.15s;
+    color: var(--text);
+  }
+
+  .ctrl-btn:active { transform: scale(0.9); }
+
+  .ctrl-btn.play {
+    width: 68px;
+    height: 68px;
+    background: linear-gradient(135deg, var(--accent), #a06aff);
+    border: none;
+    font-size: 26px;
+    box-shadow: 0 8px 24px rgba(124,106,255,0.35);
+  }
+
+  .ctrl-btn.play:active { transform: scale(0.88); box-shadow: 0 4px 12px rgba(124,106,255,0.2); }
+
+  /* SOURCES */
+  .sources-section {
+    margin: 8px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .sources-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 14px;
+  }
+
+  .source-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 12px 8px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+
+  .source-btn .icon { font-size: 20px; }
+  .source-btn:active { transform: scale(0.93); }
+
+  .source-btn.active {
+    background: rgba(124,106,255,0.12);
+    border-color: rgba(124,106,255,0.4);
+    color: var(--accent);
+  }
+
+  /* EQ */
+  .eq-section {
+    margin: 8px 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    padding: 20px;
+  }
+
+  .eq-grid {
+    display: flex;
+    gap: 12px;
+    align-items: flex-end;
+    margin-top: 16px;
+    height: 100px;
+  }
+
+  .eq-band {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    height: 100%;
+  }
+
+  .eq-band label {
+    font-size: 9px;
+    color: var(--muted);
+    text-transform: uppercase;
+  }
+
+  .eq-band input[type=range] {
+    writing-mode: vertical-lr;
+    direction: rtl;
+    width: 6px;
+    height: 70px;
+    margin: 0;
+    padding: 0;
+    background: var(--surface2);
+    -webkit-appearance: slider-vertical;
+    appearance: slider-vertical;
+  }
+
+  .eq-band input[type=range]::-webkit-slider-thumb {
+    width: 16px;
+    height: 16px;
+    box-shadow: 0 0 6px var(--accent3);
+  }
+
+  .eq-val {
+    font-size: 10px;
+    color: var(--accent3);
+  }
+
+  .eq-presets {
+    display: flex;
+    gap: 8px;
+    margin-top: 14px;
+    overflow-x: auto;
+    padding-bottom: 2px;
+  }
+
+  .eq-preset {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 6px 14px;
+    font-size: 11px;
+    color: var(--muted);
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: 'DM Mono', monospace;
+  }
+
+  .eq-preset.active {
+    background: rgba(106,255,218,0.1);
+    border-color: rgba(106,255,218,0.3);
+    color: var(--accent3);
+  }
+
+  .eq-preset:active { transform: scale(0.95); }
+
+  /* TOAST */
+  .toast {
+    position: fixed;
+    bottom: 90px;
+    left: 50%;
+    transform: translateX(-50%) translateY(20px);
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    padding: 10px 20px;
+    font-size: 13px;
+    opacity: 0;
+    transition: all 0.3s;
+    pointer-events: none;
+    white-space: nowrap;
+    z-index: 100;
+  }
+
+  .toast.show {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* MUTE button */
+  .mute-btn {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 6px 12px;
+    color: var(--muted);
+    font-size: 18px;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .mute-btn.muted { color: var(--error); border-color: rgba(255,106,138,0.3); }
+  .mute-btn:active { transform: scale(0.9); }
+
+  /* REFRESH */
+  .refresh-btn {
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-size: 16px;
+    cursor: pointer;
+    padding: 4px;
+    transition: transform 0.3s;
+  }
+
+  .refresh-btn.spinning { animation: spin 0.6s linear; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  /* scrollbar hide */
+  .eq-presets::-webkit-scrollbar { display: none; }
+</style>
+</head>
+<body>
+
+<div class="app">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="logo">H<span>50</span> Control</div>
+    <div class="status-pill" id="statusPill">
+      <div class="status-dot"></div>
+      <span id="statusText">desconectado</span>
+    </div>
+  </div>
+
+  <!-- IP SETUP -->
+  <div class="ip-section">
+    <span class="ip-label">IP</span>
+    <input class="ip-input" id="ipInput" type="text" placeholder="192.168.1.XXX" value="">
+    <button class="btn-connect" onclick="connect()">Conectar</button>
+  </div>
+
+  <!-- NOW PLAYING -->
+  <div class="now-playing">
+    <div class="np-label">
+      reproduciendo ahora
+      <button class="refresh-btn" id="refreshBtn" onclick="refreshStatus()" style="margin-left:6px">↻</button>
+    </div>
+    <div class="np-title" id="npTitle">— sin conexión —</div>
+    <div class="np-artist" id="npArtist">conecta tu H50 arriba</div>
+    <div class="np-source" id="npSource">⚡ —</div>
+  </div>
+
+  <!-- VOLUME -->
+  <div class="volume-section">
+    <div class="section-header">
+      <span class="section-title">volumen</span>
+      <div style="display:flex;align-items:center;gap:10px">
+        <button class="mute-btn" id="muteBtn" onclick="toggleMute()">🔊</button>
+        <span class="vol-value" id="volValue">—</span>
+      </div>
+    </div>
+    <input type="range" id="volSlider" min="0" max="100" value="50"
+      oninput="onVolSlide(this.value)"
+      onchange="setVolume(this.value)"
+      style="background: linear-gradient(90deg, var(--accent) var(--vol-pct,50%), var(--surface2) var(--vol-pct,50%))">
+    <div class="vol-buttons">
+      <button class="vol-btn" onclick="stepVolume(-5)">−5</button>
+      <button class="vol-btn" onclick="stepVolume(-1)">−1</button>
+      <button class="vol-btn" onclick="stepVolume(1)">+1</button>
+      <button class="vol-btn" onclick="stepVolume(5)">+5</button>
+    </div>
+  </div>
+
+  <!-- TRANSPORT CONTROLS -->
+  <div class="controls-section">
+    <div class="section-header">
+      <span class="section-title">reproducción</span>
+    </div>
+    <div class="transport">
+      <button class="ctrl-btn" onclick="sendCmd('backward')" title="Anterior">⏮</button>
+      <button class="ctrl-btn" onclick="sendCmd('stop')" title="Stop">⏹</button>
+      <button class="ctrl-btn play" id="playBtn" onclick="togglePlay()" title="Play/Pause">▶</button>
+      <button class="ctrl-btn" onclick="sendCmd('forward')" title="Siguiente">⏭</button>
+      <button class="ctrl-btn" onclick="toggleShuffle()" id="shuffleBtn" title="Aleatorio">🔀</button>
+    </div>
+  </div>
+
+  <!-- SOURCES -->
+  <div class="sources-section">
+    <div class="section-header">
+      <span class="section-title">fuente de entrada</span>
+    </div>
+    <div class="sources-grid">
+      <button class="source-btn" id="src-wifi" onclick="setSource('wifi')">
+        <span class="icon">📶</span>WiFi
+      </button>
+      <button class="source-btn" id="src-bluetooth" onclick="setSource('bluetooth')">
+        <span class="icon">🔵</span>Bluetooth
+      </button>
+      <button class="source-btn" id="src-line-in" onclick="setSource('line-in')">
+        <span class="icon">🔌</span>AUX/Line
+      </button>
+      <button class="source-btn" id="src-optical" onclick="setSource('optical')">
+        <span class="icon">💡</span>Óptico
+      </button>
+      <button class="source-btn" id="src-coaxial" onclick="setSource('coaxial')">
+        <span class="icon">🔗</span>Coaxial
+      </button>
+      <button class="source-btn" id="src-udisk" onclick="setSource('udisk')">
+        <span class="icon">💾</span>USB
+      </button>
+    </div>
+  </div>
+
+  <!-- EQ -->
+  <div class="eq-section">
+    <div class="section-header">
+      <span class="section-title">ecualizador</span>
+      <button class="eq-preset active" id="preset-flat" onclick="applyPreset('flat')">Flat</button>
+    </div>
+    <div class="eq-presets">
+      <button class="eq-preset" id="preset-bass" onclick="applyPreset('bass')">🎸 Graves</button>
+      <button class="eq-preset" id="preset-vocal" onclick="applyPreset('vocal')">🎤 Vocal</button>
+      <button class="eq-preset" id="preset-treble" onclick="applyPreset('treble')">✨ Agudos</button>
+      <button class="eq-preset" id="preset-jazz" onclick="applyPreset('jazz')">🎷 Jazz</button>
+      <button class="eq-preset" id="preset-classical" onclick="applyPreset('classical')">🎻 Clásica</button>
+    </div>
+    <div class="eq-grid">
+      <div class="eq-band">
+        <input type="range" id="eq60" min="-10" max="10" value="0" oninput="onEqChange('eq60',this.value)" orient="vertical">
+        <div class="eq-val" id="eq60v">0</div>
+        <label>60Hz</label>
+      </div>
+      <div class="eq-band">
+        <input type="range" id="eq200" min="-10" max="10" value="0" oninput="onEqChange('eq200',this.value)" orient="vertical">
+        <div class="eq-val" id="eq200v">0</div>
+        <label>200Hz</label>
+      </div>
+      <div class="eq-band">
+        <input type="range" id="eq500" min="-10" max="10" value="0" oninput="onEqChange('eq500',this.value)" orient="vertical">
+        <div class="eq-val" id="eq500v">0</div>
+        <label>500Hz</label>
+      </div>
+      <div class="eq-band">
+        <input type="range" id="eq3k" min="-10" max="10" value="0" oninput="onEqChange('eq3k',this.value)" orient="vertical">
+        <div class="eq-val" id="eq3kv">0</div>
+        <label>3kHz</label>
+      </div>
+      <div class="eq-band">
+        <input type="range" id="eq8k" min="-10" max="10" value="0" oninput="onEqChange('eq8k',this.value)" orient="vertical">
+        <div class="eq-val" id="eq8kv">0</div>
+        <label>8kHz</label>
+      </div>
+      <div class="eq-band">
+        <input type="range" id="eq16k" min="-10" max="10" value="0" oninput="onEqChange('eq16k',this.value)" orient="vertical">
+        <div class="eq-val" id="eq16kv">0</div>
+        <label>16kHz</label>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+// ─── STATE ────────────────────────────────────────────────────────────────────
+let deviceIP = localStorage.getItem('h50_ip') || '';
+let isPlaying = false;
+let isMuted = false;
+let currentVol = 50;
+let pollInterval = null;
+
+// ─── INIT ─────────────────────────────────────────────────────────────────────
+document.addEventListener('DOMContentLoaded', () => {
+  if (deviceIP) {
+    document.getElementById('ipInput').value = deviceIP;
+    connect();
+  }
+});
+
+// ─── HELPERS ──────────────────────────────────────────────────────────────────
+function toast(msg, isError = false) {
+  const el = document.getElementById('toast');
+  el.textContent = msg;
+  el.style.color = isError ? 'var(--error)' : 'var(--success)';
+  el.classList.add('show');
+  setTimeout(() => el.classList.remove('show'), 2500);
+}
+
+function setStatus(state) {
+  const pill = document.getElementById('statusPill');
+  const text = document.getElementById('statusText');
+  pill.className = 'status-pill ' + state;
+  text.textContent = state === 'connected' ? 'conectado' : state === 'error' ? 'sin respuesta' : 'desconectado';
+}
+
+function updateVolSlider(val) {
+  const slider = document.getElementById('volSlider');
+  slider.value = val;
+  slider.style.background = `linear-gradient(90deg, var(--accent) ${val}%, var(--surface2) ${val}%)`;
+  document.getElementById('volValue').textContent = val;
+}
+
+// ─── API CALLS ────────────────────────────────────────────────────────────────
+// Arylic uses HTTP API on port 80
+// Docs: https://forum.arylic.com/t/latest-api-for-s50pro-s50-a50-up2stream-boards/793
+
+async function arylicGet(cmd) {
+  if (!deviceIP) { toast('Introduce la IP del H50', true); return null; }
+  try {
+    const url = `http://${deviceIP}/httpapi.asp?command=${cmd}`;
+    // Use no-cors as fallback — on same network this typically works
+    const res = await fetch(url, { method: 'GET', mode: 'cors', signal: AbortSignal.timeout(3000) });
+    if (!res.ok) throw new Error('HTTP ' + res.status);
+    const text = await res.text();
+    return text;
+  } catch (e) {
+    // Try no-cors (won't return body but sends command)
+    try {
+      await fetch(`http://${deviceIP}/httpapi.asp?command=${cmd}`, { method: 'GET', mode: 'no-cors', signal: AbortSignal.timeout(2000) });
+      return 'sent';
+    } catch (e2) {
+      setStatus('error');
+      return null;
+    }
+  }
+}
+
+async function getStatus() {
+  const raw = await arylicGet('getPlayerStatus');
+  if (!raw || raw === 'sent') return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+async function getDeviceInfo() {
+  const raw = await arylicGet('getStatusEx');
+  if (!raw || raw === 'sent') return null;
+  try { return JSON.parse(raw); } catch { return null; }
+}
+
+// ─── CONNECT ─────────────────────────────────────────────────────────────────
+async function connect() {
+  const ip = document.getElementById('ipInput').value.trim();
+  if (!ip) { toast('Introduce una IP válida', true); return; }
+  deviceIP = ip;
+  localStorage.setItem('h50_ip', ip);
+  setStatus('connecting');
+  toast('Conectando...');
+
+  await refreshStatus();
+
+  // Poll every 5 seconds
+  if (pollInterval) clearInterval(pollInterval);
+  pollInterval = setInterval(refreshStatus, 5000);
+}
+
+async function refreshStatus() {
+  const btn = document.getElementById('refreshBtn');
+  btn.classList.add('spinning');
+
+  const [status, info] = await Promise.all([getStatus(), getDeviceInfo()]);
+
+  btn.classList.remove('spinning');
+
+  if (!status && !info) {
+    setStatus('error');
+    return;
+  }
+
+  setStatus('connected');
+
+  if (status) {
+    // Volume
+    const vol = parseInt(status.vol) || 0;
+    currentVol = vol;
+    updateVolSlider(vol);
+
+    // Play state
+    isPlaying = status.status === 'play';
+    document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+
+    // Mute
+    isMuted = status.mute === '1';
+    document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
+    document.getElementById('muteBtn').className = 'mute-btn' + (isMuted ? ' muted' : '');
+
+    // Track info
+    const title = decodeURIComponent(status.Title || '').replace(/\+/g, ' ') || '—';
+    const artist = decodeURIComponent(status.Artist || '').replace(/\+/g, ' ') || '—';
+    document.getElementById('npTitle').textContent = title;
+    document.getElementById('npArtist').textContent = artist;
+
+    // Source
+    const srcMap = {
+      'wifi': '📶 WiFi', 'wiimu': '📶 WiFi', 'airplay': '🍎 AirPlay',
+      'bluetooth': '🔵 Bluetooth', 'line-in': '🔌 AUX', 'optical': '💡 Óptico',
+      'coaxial': '🔗 Coaxial', 'udisk': '💾 USB', 'usbdac': '🎵 USB DAC',
+      'spotify': '🟢 Spotify'
+    };
+    const src = (status.mode || '').toLowerCase();
+    document.getElementById('npSource').textContent = srcMap[src] || ('⚡ ' + (status.mode || '—'));
+
+    // Highlight active source button
+    document.querySelectorAll('.source-btn').forEach(b => b.classList.remove('active'));
+    const activeBtn = document.getElementById('src-' + src);
+    if (activeBtn) activeBtn.classList.add('active');
+  }
+}
+
+// ─── TRANSPORT ────────────────────────────────────────────────────────────────
+async function togglePlay() {
+  const cmd = isPlaying ? 'setPlayerCmd:pause' : 'setPlayerCmd:resume';
+  await arylicGet(cmd);
+  isPlaying = !isPlaying;
+  document.getElementById('playBtn').textContent = isPlaying ? '⏸' : '▶';
+  toast(isPlaying ? '▶ Reproduciendo' : '⏸ Pausado');
+}
+
+async function sendCmd(action) {
+  const cmdMap = {
+    'forward': 'setPlayerCmd:next',
+    'backward': 'setPlayerCmd:prev',
+    'stop': 'setPlayerCmd:stop'
+  };
+  await arylicGet(cmdMap[action] || action);
+  if (action === 'forward') toast('⏭ Siguiente');
+  if (action === 'backward') toast('⏮ Anterior');
+  if (action === 'stop') { toast('⏹ Detenido'); isPlaying = false; document.getElementById('playBtn').textContent = '▶'; }
+  setTimeout(refreshStatus, 800);
+}
+
+let shuffleOn = false;
+async function toggleShuffle() {
+  shuffleOn = !shuffleOn;
+  await arylicGet('setPlayerCmd:loopmode:' + (shuffleOn ? '5' : '0'));
+  document.getElementById('shuffleBtn').style.color = shuffleOn ? 'var(--accent)' : '';
+  toast(shuffleOn ? '🔀 Aleatorio ON' : '🔀 Aleatorio OFF');
+}
+
+// ─── VOLUME ───────────────────────────────────────────────────────────────────
+let volTimer = null;
+function onVolSlide(val) {
+  document.getElementById('volValue').textContent = val;
+  const slider = document.getElementById('volSlider');
+  slider.style.background = `linear-gradient(90deg, var(--accent) ${val}%, var(--surface2) ${val}%)`;
+  clearTimeout(volTimer);
+  volTimer = setTimeout(() => setVolume(val), 200);
+}
+
+async function setVolume(val) {
+  currentVol = parseInt(val);
+  await arylicGet('setPlayerCmd:vol:' + currentVol);
+}
+
+async function stepVolume(delta) {
+  const newVol = Math.max(0, Math.min(100, currentVol + delta));
+  currentVol = newVol;
+  updateVolSlider(newVol);
+  await arylicGet('setPlayerCmd:vol:' + newVol);
+  toast('🔊 Volumen: ' + newVol);
+}
+
+async function toggleMute() {
+  isMuted = !isMuted;
+  await arylicGet('setPlayerCmd:mute:' + (isMuted ? '1' : '0'));
+  document.getElementById('muteBtn').textContent = isMuted ? '🔇' : '🔊';
+  document.getElementById('muteBtn').className = 'mute-btn' + (isMuted ? ' muted' : '');
+  toast(isMuted ? '🔇 Silenciado' : '🔊 Sin silencio');
+}
+
+// ─── SOURCE ───────────────────────────────────────────────────────────────────
+const sourceMap = {
+  'wifi':      'setPlayerCmd:switchmode:wifi',
+  'bluetooth': 'setPlayerCmd:switchmode:bluetooth',
+  'line-in':   'setPlayerCmd:switchmode:line-in',
+  'optical':   'setPlayerCmd:switchmode:optical',
+  'coaxial':   'setPlayerCmd:switchmode:co-axial',
+  'udisk':     'setPlayerCmd:switchmode:udisk'
+};
+
+async function setSource(src) {
+  await arylicGet(sourceMap[src]);
+  document.querySelectorAll('.source-btn').forEach(b => b.classList.remove('active'));
+  const btn = document.getElementById('src-' + src);
+  if (btn) btn.classList.add('active');
+  const names = { wifi:'WiFi', bluetooth:'Bluetooth', 'line-in':'AUX', optical:'Óptico', coaxial:'Coaxial', udisk:'USB' };
+  toast('⚡ Fuente: ' + (names[src] || src));
+  setTimeout(refreshStatus, 1000);
+}
+
+// ─── EQ ───────────────────────────────────────────────────────────────────────
+const eqBands = ['eq60','eq200','eq500','eq3k','eq8k','eq16k'];
+
+function onEqChange(band, val) {
+  document.getElementById(band + 'v').textContent = (val > 0 ? '+' : '') + val;
+  // Arylic EQ: setPlayerCmd:equalizer:bass:mid:treble (simplified)
+  // For full 6-band: use EQSet command (device dependent)
+  sendEQ();
+}
+
+let eqTimer = null;
+function sendEQ() {
+  clearTimeout(eqTimer);
+  eqTimer = setTimeout(async () => {
+    // Arylic simplified EQ: bass (60-200Hz avg), mid (500-3kHz avg), treble (8k-16k avg)
+    const bass = Math.round((parseInt(document.getElementById('eq60').value) + parseInt(document.getElementById('eq200').value)) / 2);
+    const mid  = Math.round((parseInt(document.getElementById('eq500').value) + parseInt(document.getElementById('eq3k').value)) / 2);
+    const treble = Math.round((parseInt(document.getElementById('eq8k').value) + parseInt(document.getElementById('eq16k').value)) / 2);
+    // Convert -10/+10 to Arylic range (0-100, center 50)
+    const b = 50 + bass * 5;
+    const m = 50 + mid * 5;
+    const t = 50 + treble * 5;
+    await arylicGet(`EQSet:${b}:${m}:${t}`);
+  }, 300);
+}
+
+const presets = {
+  flat:      [0, 0, 0, 0, 0, 0],
+  bass:      [8, 5, 1, -1, -1, -2],
+  vocal:     [-2, 0, 3, 5, 3, 1],
+  treble:    [-2, -1, 0, 2, 5, 7],
+  jazz:      [3, 2, 0, 2, 3, 4],
+  classical: [4, 2, 0, 0, 2, 4]
+};
+
+function applyPreset(name) {
+  const vals = presets[name] || presets.flat;
+  eqBands.forEach((band, i) => {
+    document.getElementById(band).value = vals[i];
+    document.getElementById(band + 'v').textContent = (vals[i] > 0 ? '+' : '') + vals[i];
+  });
+  document.querySelectorAll('.eq-preset').forEach(b => b.classList.remove('active'));
+  document.getElementById('preset-' + name).classList.add('active');
+  sendEQ();
+  toast('🎛 EQ: ' + name.charAt(0).toUpperCase() + name.slice(1));
+}
+</script>
+<div id="installBanner" style="display:none;position:fixed;bottom:0;left:0;right:0;background:#13131a;border-top:1px solid rgba(255,255,255,0.07);padding:14px 20px;align-items:center;justify-content:space-between;z-index:200;gap:12px">
+  <div style="font-size:13px;color:#f0f0f8">📲 <strong>Instalar H50 Control</strong><br><span style="color:#6b6b80;font-size:11px">Añadir a pantalla de inicio</span></div>
+  <button onclick="installApp()" style="background:#7c6aff;color:white;border:none;border-radius:10px;padding:10px 18px;font-family:DM Mono,monospace;font-size:13px;cursor:pointer">Instalar</button>
+  <button onclick="document.getElementById('installBanner').style.display='none'" style="background:none;border:none;color:#6b6b80;font-size:20px;cursor:pointer;padding:4px">×</button>
+</div>
+<script>
+function installApp() {
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    deferredPrompt.userChoice.then(() => {
+      deferredPrompt = null;
+      document.getElementById('installBanner').style.display = 'none';
+    });
+  }
+}
+</script>
+</body>
+</html>
